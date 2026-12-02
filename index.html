@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Austin Matchmaking — Digital Smart Card</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            450: '#10b981',
+                            550: '#16a34a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-neutral-950 text-neutral-100 font-sans antialiased min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 selection:bg-emerald-500/30 selection:text-emerald-300 relative overflow-x-hidden">
+
+    <!-- Subtle Ambient Background Glows -->
+    <div class="fixed top-0 left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-emerald-500/10 blur-[120px] rounded-full pointer-events-none"></div>
+    <div class="fixed bottom-0 right-1/4 w-[400px] h-[250px] bg-pink-500/10 blur-[120px] rounded-full pointer-events-none"></div>
+
+    <!-- Main Digital Smart Card Container -->
+    <main class="w-full max-w-md bg-neutral-900/90 backdrop-blur-xl border border-neutral-800/80 rounded-3xl shadow-2xl shadow-black/80 overflow-hidden relative z-10 transition-all duration-300">
+        
+        <!-- Top Metallic/Smart Card Accent Bar -->
+        <div class="h-1.5 w-full bg-gradient-to-r from-emerald-500 via-teal-400 to-pink-500"></div>
+
+        <!-- Card Header & Share Action -->
+        <header class="px-6 pt-6 pb-4 flex items-center justify-between border-b border-neutral-800/70">
+            <div class="flex items-center gap-2 text-neutral-400 text-xs sm:text-sm font-medium tracking-wide">
+                <!-- Location Pin Icon -->
+                <svg class="w-4 h-4 text-emerald-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+                <span>Austin, Texas – USA</span>
+            </div>
+
+            <!-- Share Smart Card Button -->
+            <button id="openShareBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-neutral-800/90 hover:bg-neutral-700/90 active:scale-95 border border-neutral-700/70 text-xs font-medium text-neutral-200 transition-all cursor-pointer">
+                <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path>
+                </svg>
+                <span>Share Card</span>
+            </button>
+        </header>
+
+        <!-- Hero Tagline Section -->
+        <section class="px-6 pt-5 pb-3 text-center">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-500/10 border border-pink-500/20 text-pink-400 text-[11px] font-semibold uppercase tracking-wider mb-3">
+                <span class="w-1.5 h-1.5 rounded-full bg-pink-500 animate-pulse"></span>
+                Verified Matchmaking Service
+            </div>
+            <h1 class="text-2xl sm:text-[26px] font-extrabold tracking-tight text-white flex items-center justify-center gap-2">
+                <span>Find Your Perfect Match!</span>
+                <span class="text-2xl select-none drop-shadow-[0_0_8px_rgba(236,72,153,0.5)]">💕</span>
+            </h1>
+            <p class="text-neutral-400 text-xs sm:text-sm mt-1.5">
+                Select a matchmaking package below to begin your curated introduction.
+            </p>
+        </section>
+
+        <!-- Interactive Service Tiers List -->
+        <section class="px-6 py-3 space-y-3.5" id="tierContainer" role="radiogroup" aria-label="Matchmaking Service Tiers">
+            
+            <!-- Tier 1: Basic Connection -->
+            <div data-tier="Basic Connection" data-price="10" role="radio" aria-checked="false" tabindex="0"
+                 class="tier-card group relative p-4 rounded-2xl bg-neutral-950/80 border border-neutral-800 hover:border-emerald-500/50 transition-all duration-200 cursor-pointer select-none">
+                <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-center gap-2.5">
+                        <!-- Custom Radio Indicator -->
+                        <div class="radio-dot w-5 h-5 rounded-full border-2 border-neutral-600 group-hover:border-emerald-400 flex items-center justify-center transition-colors shrink-0">
+                            <div class="w-2.5 h-2.5 rounded-full bg-emerald-400 scale-0 transition-transform duration-200"></div>
+                        </div>
+                        <h2 class="text-base sm:text-lg font-bold text-white group-hover:text-emerald-300 transition-colors">
+                            Basic Connection
+                        </h2>
+                    </div>
+                    <span class="text-xl sm:text-2xl font-extrabold text-[#22c55e] tracking-tight shrink-0">
+                        $10
+                    </span>
+                </div>
+                <ul class="mt-3 pl-7 space-y-1.5 text-sm text-neutral-300">
+                    <li class="flex items-start gap-2">
+                        <span class="text-emerald-400 font-bold mt-0.5">•</span>
+                        <span>One potential match introduction.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Tier 2: Premium Connection (Default Selected & Recommended) -->
+            <div data-tier="Premium Connection" data-price="20" role="radio" aria-checked="true" tabindex="0"
+                 class="tier-card selected group relative p-4 pt-5 rounded-2xl bg-emerald-950/20 border-2 border-emerald-500 shadow-lg shadow-emerald-950/30 transition-all duration-200 cursor-pointer select-none">
+                
+                <!-- Popular / Recommended Pill Badge -->
+                <div class="absolute -top-3 right-4 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 text-neutral-950 text-[11px] font-extrabold uppercase tracking-wider shadow-md flex items-center gap-1">
+                    <span>★ Most Popular</span>
+                </div>
+
+                <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-center gap-2.5">
+                        <!-- Custom Radio Indicator -->
+                        <div class="radio-dot w-5 h-5 rounded-full border-2 border-emerald-400 flex items-center justify-center transition-colors shrink-0">
+                            <div class="w-2.5 h-2.5 rounded-full bg-emerald-400 scale-100 transition-transform duration-200"></div>
+                        </div>
+                        <h2 class="text-base sm:text-lg font-bold text-white transition-colors">
+                            Premium Connection
+                        </h2>
+                    </div>
+                    <span class="text-xl sm:text-2xl font-extrabold text-[#22c55e] tracking-tight shrink-0">
+                        $20
+                    </span>
+                </div>
+                <ul class="mt-3 pl-7 space-y-1.5 text-sm text-neutral-200">
+                    <li class="flex items-start gap-2">
+                        <span class="text-emerald-400 font-bold mt-0.5">•</span>
+                        <span>Three potential match introductions.</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-emerald-400 font-bold mt-0.5">•</span>
+                        <span>Personalized matching.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Tier 3: VIP Matchmaking -->
+            <div data-tier="VIP Matchmaking" data-price="35" role="radio" aria-checked="false" tabindex="0"
+                 class="tier-card group relative p-4 rounded-2xl bg-neutral-950/80 border border-neutral-800 hover:border-emerald-500/50 transition-all duration-200 cursor-pointer select-none">
+                <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-center gap-2.5">
+                        <!-- Custom Radio Indicator -->
+                        <div class="radio-dot w-5 h-5 rounded-full border-2 border-neutral-600 group-hover:border-emerald-400 flex items-center justify-center transition-colors shrink-0">
+                            <div class="w-2.5 h-2.5 rounded-full bg-emerald-400 scale-0 transition-transform duration-200"></div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <h2 class="text-base sm:text-lg font-bold text-white group-hover:text-emerald-300 transition-colors">
+                                VIP Matchmaking
+                            </h2>
+                            <span class="px-1.5 py-0.5 text-[10px] font-bold uppercase rounded bg-pink-500/15 text-pink-400 border border-pink-500/30">
+                                VIP
+                            </span>
+                        </div>
+                    </div>
+                    <span class="text-xl sm:text-2xl font-extrabold text-[#22c55e] tracking-tight shrink-0">
+                        $35
+                    </span>
+                </div>
+                <ul class="mt-3 pl-7 space-y-1.5 text-sm text-neutral-300">
+                    <li class="flex items-start gap-2">
+                        <span class="text-emerald-400 font-bold mt-0.5">•</span>
+                        <span>Five potential match introductions.</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-emerald-400 font-bold mt-0.5">•</span>
+                        <span>Private matchmaking assistance.</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-emerald-400 font-bold mt-0.5">•</span>
+                        <span>Priority support.</span>
+                    </li>
+                </ul>
+            </div>
+
+        </section>
+
+        <!-- Primary CTA Action Area -->
+        <section class="px-6 pt-3 pb-4 space-y-3">
+            <button id="bookNowBtn" type="button"
+                    class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-[#10b981] to-[#22c55e] hover:from-emerald-400 hover:to-green-400 active:scale-[0.99] text-neutral-950 font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 transition-all cursor-pointer">
+                <span id="ctaText">Let's Connect — Premium Connection ($20)</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                </svg>
+            </button>
+
+            <!-- Direct Private Zangi Number Badge & Copy Action -->
+            <div class="p-3 rounded-2xl bg-neutral-950/90 border border-neutral-800/90 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-8 h-8 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                        </svg>
+                    </div>
+                    <div class="truncate">
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-neutral-400">Private Zangi No.</p>
+                        <p class="text-sm font-extrabold text-white tracking-wider font-mono select-all">4563261964</p>
+                    </div>
+                </div>
+                <button id="copyZangiBtn" type="button"
+                        class="px-3 py-1.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 active:scale-95 border border-neutral-700/80 text-xs font-semibold text-emerald-400 shrink-0 transition-all cursor-pointer">
+                    Copy Zangi
+                </button>
+            </div>
+        </section>
+
+        <!-- Footer Terms & Conditions -->
+        <footer class="px-6 py-4 bg-neutral-950/90 border-t border-neutral-800/80 text-center">
+            <p class="text-[11px] sm:text-xs leading-relaxed text-neutral-400">
+                Payment is required before introductions. All matches are subject to availability and mutual consent.
+            </p>
+        </footer>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- BOOKING / INQUIRY MODAL DRAWER                                        -->
+    <!-- ===================================================================== -->
+    <div id="bookingModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-4 transition-opacity duration-200" aria-modal="true" role="dialog">
+        <div class="w-full max-w-md bg-neutral-900 border border-neutral-800 rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden transform transition-all">
+            
+            <!-- Modal Header -->
+            <div class="px-6 py-4 bg-neutral-950/60 border-b border-neutral-800 flex items-center justify-between">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Matchmaking Request</span>
+                    <h3 id="modalTierTitle" class="text-lg font-bold text-white">Premium Connection ($20)</h3>
+                </div>
+                <button id="closeBookingBtn" type="button" class="p-2 rounded-full bg-neutral-800 hover:bg-neutral-700 text-neutral-400 hover:text-white transition-colors cursor-pointer" aria-label="Close modal">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Booking Form -->
+            <form id="bookingForm" class="p-6 space-y-4">
+                <!-- Hidden Metadata Fields for Email Forwarding -->
+                <input type="hidden" name="access_key" id="web3AccessKeyField" value="F80d2c34-6979-463f-a133-91b89f338f91">
+                <input type="hidden" name="subject" id="emailSubjectField" value="New Matchmaking Inquiry — Premium Connection ($20)">
+                <input type="hidden" name="from_name" value="Austin Matchmaking Smart Card">
+                <input type="hidden" name="selected_package" id="selectedPackageField" value="Premium Connection">
+                <input type="hidden" name="price" id="selectedPriceField" value="$20">
+
+                <div>
+                    <label for="userName" class="block text-xs font-semibold uppercase tracking-wider text-neutral-300 mb-1.5">
+                        Your Name *
+                    </label>
+                    <input type="text" id="userName" name="name" required placeholder="e.g., Jordan Taylor"
+                           class="w-full px-4 py-3 rounded-xl bg-neutral-950 border border-neutral-800 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white placeholder-neutral-500 outline-none transition-all">
+                </div>
+
+                <div>
+                    <label for="userContact" class="block text-xs font-semibold uppercase tracking-wider text-neutral-300 mb-1.5">
+                        Contact / Social Handle *
+                    </label>
+                    <input type="text" id="userContact" name="contact" required placeholder="Phone, Email, or @Instagram"
+                           class="w-full px-4 py-3 rounded-xl bg-neutral-950 border border-neutral-800 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white placeholder-neutral-500 outline-none transition-all">
+                </div>
+
+                <div>
+                    <label for="matchDetails" class="block text-xs font-semibold uppercase tracking-wider text-neutral-300 mb-1.5">
+                        Preferred Match Details
+                    </label>
+                    <textarea id="matchDetails" name="message" rows="3" placeholder="Tell us about yourself and what you're looking for in Austin (age range, interests, vibe)..."
+                              class="w-full px-4 py-3 rounded-xl bg-neutral-950 border border-neutral-800 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white placeholder-neutral-500 outline-none transition-all resize-none"></textarea>
+                </div>
+
+                <!-- Error / Offline Fallback Banner -->
+                <div id="formErrorBanner" class="hidden p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-xs text-red-200 space-y-2">
+                    <p id="formErrorText">Unable to send email right now. You can copy your inquiry details and message our Private Zangi directly.</p>
+                    <button type="button" id="copyFallbackInquiryBtn" class="w-full py-2 px-3 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-emerald-400 font-semibold text-xs border border-neutral-700 transition-colors cursor-pointer">
+                        Copy Inquiry & Zangi (4563261964)
+                    </button>
+                </div>
+
+                <!-- Reminder Notice -->
+                <div class="p-3 rounded-xl bg-pink-500/10 border border-pink-500/20 flex items-start gap-2.5 text-xs text-pink-200">
+                    <span class="text-base leading-none">💕</span>
+                    <p>After submitting, you'll receive payment instructions to confirm your <strong id="reminderTierName" class="text-white">Premium Connection</strong> package.</p>
+                </div>
+
+                <button type="submit" id="submitInquiryBtn"
+                        class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-[#10b981] to-[#22c55e] hover:from-emerald-400 hover:to-green-400 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed text-neutral-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 transition-all cursor-pointer">
+                    <svg id="submitSpinner" class="hidden animate-spin w-4 h-4 text-neutral-950" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    <span id="submitBtnText">Submit Inquiry & Proceed</span>
+                </button>
+            </form>
+
+            <!-- Confirmation View (Hidden by Default) -->
+            <div id="bookingSuccess" class="hidden p-8 text-center space-y-4">
+                <div class="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto text-3xl">
+                    ✓
+                </div>
+                <h4 class="text-xl font-extrabold text-white">Inquiry Received! 💕</h4>
+                <p id="successSummary" class="text-sm text-neutral-300 leading-relaxed">
+                    Thank you! Your request has been logged. Our Austin matchmaking team will reach out shortly with payment details to start your introductions.
+                </p>
+                <div class="p-3 rounded-xl bg-neutral-950 border border-neutral-800 text-xs text-neutral-300">
+                    Need faster assistance? Message our Private Zangi directly: <strong class="text-emerald-400 font-mono select-all">4563261964</strong>
+                </div>
+                <div class="pt-2">
+                    <button id="doneBookingBtn" type="button"
+                            class="w-full py-3 px-4 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-white font-semibold text-sm transition-colors cursor-pointer">
+                        Back to Smart Card
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SHARE SMART CARD / QR CODE MODAL                                      -->
+    <!-- ===================================================================== -->
+    <div id="shareModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 transition-opacity duration-200" aria-modal="true" role="dialog">
+        <div class="w-full max-w-sm bg-neutral-900 border border-neutral-800 rounded-3xl shadow-2xl overflow-hidden p-6 text-center relative">
+            
+            <button id="closeShareBtn" type="button" class="absolute top-4 right-4 p-2 rounded-full bg-neutral-800 hover:bg-neutral-700 text-neutral-400 hover:text-white transition-colors cursor-pointer" aria-label="Close share modal">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+
+            <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[11px] font-bold uppercase tracking-wider mb-2">
+                Digital vCard
+            </span>
+            <h3 class="text-xl font-extrabold text-white">Share Smart Card 💕</h3>
+            <p class="text-xs text-neutral-400 mt-1">Scan QR code or copy link to share Austin Matchmaking</p>
+
+            <!-- Crisp Generated SVG QR Code -->
+            <div class="my-5 p-4 bg-white rounded-2xl inline-block shadow-inner">
+                <img id="shareQrCode" class="w-40 h-40" alt="QR code linking to this matchmaking card" width="160" height="160" loading="lazy">
+            </div>
+
+            <!-- Copy Link Input & Button -->
+            <div class="flex items-center gap-2 bg-neutral-950 border border-neutral-800 rounded-xl p-1.5">
+                <input type="text" id="shareUrlInput" readonly value="" placeholder="Publish this page online to create a shareable link"
+                       class="w-full bg-transparent text-xs text-neutral-300 px-2.5 outline-none select-all">
+                <button id="copyLinkBtn" type="button"
+                        class="px-3.5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-neutral-950 font-bold text-xs shrink-0 transition-colors cursor-pointer">
+                    Copy Link
+                </button>
+            </div>
+
+            <!-- Download vCard Contact Button -->
+            <button id="downloadVCardBtn" type="button"
+                    class="mt-3 w-full py-2.5 px-4 rounded-xl bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 text-xs font-semibold text-neutral-200 flex items-center justify-center gap-2 transition-colors cursor-pointer">
+                <svg class="w-4 h-4 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                </svg>
+                <span>Save Contact (.vcf)</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification Banner -->
+    <div id="toastBanner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-neutral-800 border border-emerald-500/40 text-white text-xs font-semibold shadow-xl flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 translate-y-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span id="toastMessage">Link copied to clipboard!</span>
+    </div>
+
+    <!-- Interactive Application Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // =================================================================
+            // EMAIL FORWARDING CONFIGURATION (Web3Forms - LIVE)
+            // =================================================================
+            const WEB3FORMS_ACCESS_KEY = 'F80d2c34-6979-463f-a133-91b89f338f91';
+
+            // Application State
+            let selectedTier = {
+                name: 'Premium Connection',
+                price: '20'
+            };
+
+            // DOM Elements
+            const tierCards = document.querySelectorAll('.tier-card');
+            const ctaText = document.getElementById('ctaText');
+            const bookNowBtn = document.getElementById('bookNowBtn');
+            
+            // Booking Modal Elements
+            const bookingModal = document.getElementById('bookingModal');
+            const closeBookingBtn = document.getElementById('closeBookingBtn');
+            const modalTierTitle = document.getElementById('modalTierTitle');
+            const reminderTierName = document.getElementById('reminderTierName');
+            const bookingForm = document.getElementById('bookingForm');
+            const bookingSuccess = document.getElementById('bookingSuccess');
+            const successSummary = document.getElementById('successSummary');
+            const doneBookingBtn = document.getElementById('doneBookingBtn');
+
+            // Email Forwarding Form Elements
+            const web3AccessKeyField = document.getElementById('web3AccessKeyField');
+            const emailSubjectField = document.getElementById('emailSubjectField');
+            const selectedPackageField = document.getElementById('selectedPackageField');
+            const selectedPriceField = document.getElementById('selectedPriceField');
+            const formErrorBanner = document.getElementById('formErrorBanner');
+            const formErrorText = document.getElementById('formErrorText');
+            const copyFallbackInquiryBtn = document.getElementById('copyFallbackInquiryBtn');
+            const submitInquiryBtn = document.getElementById('submitInquiryBtn');
+            const submitSpinner = document.getElementById('submitSpinner');
+            const submitBtnText = document.getElementById('submitBtnText');
+
+            // Sync access key field
+            web3AccessKeyField.value = WEB3FORMS_ACCESS_KEY;
+
+            // Copy Link Elements
+            const openShareBtn = document.getElementById('openShareBtn');
+            const shareModal = document.getElementById('shareModal');
+            const closeShareBtn = document.getElementById('closeShareBtn');
+            const shareUrlInput = document.getElementById('shareUrlInput');
+            const shareQrCode = document.getElementById('shareQrCode');
+            const copyLinkBtn = document.getElementById('copyLinkBtn');
+            const downloadVCardBtn = document.getElementById('downloadVCardBtn');
+            const copyZangiBtn = document.getElementById('copyZangiBtn');
+
+            // Toast Elements
+            const toastBanner = document.getElementById('toastBanner');
+            const toastMessage = document.getElementById('toastMessage');
+            let toastTimeout;
+
+            // Clipboard helper: use the modern API where available, with a legacy fallback.
+            async function copyText(text) {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(text);
+                    return;
+                }
+                const field = document.createElement('textarea');
+                field.value = text;
+                field.setAttribute('readonly', '');
+                field.style.position = 'fixed';
+                field.style.opacity = '0';
+                document.body.appendChild(field);
+                field.select();
+                const copied = document.execCommand('copy');
+                document.body.removeChild(field);
+                if (!copied) throw new Error('Clipboard copy was blocked by the browser.');
+            }
+
+            // Helper: Show non-blocking Toast Message
+            function showToast(message) {
+                toastMessage.textContent = message;
+                toastBanner.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+                toastBanner.classList.add('opacity-100', 'translate-y-0');
+
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    toastBanner.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+                    toastBanner.classList.remove('opacity-100', 'translate-y-0');
+                }, 2800);
+            }
+
+            // Tier Selection Logic
+            function selectTierCard(card) {
+                // Reset all cards
+                tierCards.forEach(c => {
+                    c.classList.remove('selected', 'bg-emerald-950/20', 'border-2', 'border-emerald-500', 'shadow-lg', 'shadow-emerald-950/30');
+                    c.classList.add('bg-neutral-950/80', 'border', 'border-neutral-800');
+                    c.setAttribute('aria-checked', 'false');
+
+                    const outerDot = c.querySelector('.radio-dot');
+                    const innerDot = outerDot.querySelector('div');
+                    outerDot.classList.remove('border-emerald-400');
+                    outerDot.classList.add('border-neutral-600');
+                    innerDot.classList.remove('scale-100');
+                    innerDot.classList.add('scale-0');
+                });
+
+                // Activate clicked card
+                card.classList.remove('bg-neutral-950/80', 'border', 'border-neutral-800');
+                card.classList.add('selected', 'bg-emerald-950/20', 'border-2', 'border-emerald-500', 'shadow-lg', 'shadow-emerald-950/30');
+                card.setAttribute('aria-checked', 'true');
+
+                const activeOuterDot = card.querySelector('.radio-dot');
+                const activeInnerDot = activeOuterDot.querySelector('div');
+                activeOuterDot.classList.remove('border-neutral-600');
+                activeOuterDot.classList.add('border-emerald-400');
+                activeInnerDot.classList.remove('scale-0');
+                activeInnerDot.classList.add('scale-100');
+
+                // Update state & CTA button
+                selectedTier.name = card.getAttribute('data-tier');
+                selectedTier.price = card.getAttribute('data-price');
+                ctaText.textContent = `Let's Connect — ${selectedTier.name} ($${selectedTier.price})`;
+
+                // Sync hidden email forwarding fields
+                emailSubjectField.value = `New Matchmaking Inquiry — ${selectedTier.name} ($${selectedTier.price})`;
+                selectedPackageField.value = selectedTier.name;
+                selectedPriceField.value = `$${selectedTier.price}`;
+            }
+
+            // Attach click & keyboard accessibility listeners to tier cards
+            tierCards.forEach(card => {
+                card.addEventListener('click', () => selectTierCard(card));
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        selectTierCard(card);
+                    }
+                });
+            });
+
+            // Let's Connect: copy the requested welcome message, then open Zangi.
+            // Zangi requires the visitor to select the recipient and tap Send; websites
+            // cannot send a Zangi message silently or guarantee a direct-chat deep link.
+            bookNowBtn.addEventListener('click', async () => {
+                const welcomeMessage = 'hello I truly need a premium matchmaking kindly connect me with one';
+                try {
+                    await copyText(welcomeMessage);
+                    showToast('Welcome message copied. In Zangi, start a chat with 4563261964, paste it, and tap Send.');
+                } catch (error) {
+                    showToast('Open Zangi and send: ' + welcomeMessage);
+                }
+
+                // Try to open the Zangi app. If it is not installed, the number remains
+                // visible on the page so the visitor can open Zangi manually.
+                window.location.href = 'zangi://';
+            });
+
+            // Close Booking Modal
+            function closeBooking() {
+                bookingModal.classList.add('hidden');
+                bookingModal.classList.remove('flex');
+            }
+
+            closeBookingBtn.addEventListener('click', closeBooking);
+            doneBookingBtn.addEventListener('click', () => {
+                bookingForm.reset();
+                closeBooking();
+            });
+
+            bookingModal.addEventListener('click', (e) => {
+                if (e.target === bookingModal) closeBooking();
+            });
+
+            // Helper: Build formatted inquiry summary for clipboard fallback
+            function getFormattedInquirySummary() {
+                const name = document.getElementById('userName').value.trim();
+                const contact = document.getElementById('userContact').value.trim();
+                const details = document.getElementById('matchDetails').value.trim();
+                return `Austin Matchmaking Inquiry 💕\nPackage: ${selectedTier.name} ($${selectedTier.price})\nName: ${name}\nContact: ${contact}\nPreferences: ${details || 'N/A'}\nPrivate Zangi: 4563261964`;
+            }
+
+            // Copy Fallback Inquiry Button
+            copyFallbackInquiryBtn.addEventListener('click', async () => {
+                try {
+                    await copyText(getFormattedInquirySummary());
+                    copyFallbackInquiryBtn.textContent = 'Copied! Paste into Zangi (4563261964)';
+                    showToast('Inquiry & Zangi No. copied to clipboard!');
+                    setTimeout(() => {
+                        copyFallbackInquiryBtn.textContent = 'Copy Inquiry & Zangi (4563261964)';
+                    }, 3000);
+                } catch (error) {
+                    showToast('Copy failed. Please select and copy the inquiry manually.');
+                }
+            });
+
+            // Handle Booking Form Submission via Web3Forms Email Forwarding
+            bookingForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                formErrorBanner.classList.add('hidden');
+
+                const name = document.getElementById('userName').value.trim();
+                const contact = document.getElementById('userContact').value.trim();
+                const details = document.getElementById('matchDetails').value.trim();
+
+                // Set loading state
+                submitInquiryBtn.disabled = true;
+                submitSpinner.classList.remove('hidden');
+                submitBtnText.textContent = 'Sending Inquiry...';
+
+                try {
+                    const payload = {
+                        access_key: WEB3FORMS_ACCESS_KEY,
+                        subject: `New Matchmaking Inquiry — ${selectedTier.name} ($${selectedTier.price})`,
+                        from_name: 'Austin Matchmaking Smart Card',
+                        name: name,
+                        contact: contact,
+                        selected_package: selectedTier.name,
+                        price: `$${selectedTier.price}`,
+                        message: details || 'No additional match details provided.'
+                    };
+
+                    const response = await fetch('https://api.web3forms.com/submit', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify(payload)
+                    });
+
+                    const result = await response.json();
+
+                    if (response.ok && result.success) {
+                        successSummary.textContent = `Thank you, ${name}! Your ${selectedTier.name} ($${selectedTier.price}) inquiry has been emailed directly to our Austin matchmaking team. We will message ${contact} shortly with payment instructions.`;
+
+                        bookingForm.classList.add('hidden');
+                        bookingSuccess.classList.remove('hidden');
+                        showToast('Inquiry emailed successfully!');
+                    } else {
+                        throw new Error(result.message || 'Submission failed');
+                    }
+                } catch (error) {
+                    formErrorText.textContent = 'Could not send email automatically right now. Tap below to copy your details and send them directly to our Private Zangi.';
+                    formErrorBanner.classList.remove('hidden');
+                } finally {
+                    submitInquiryBtn.disabled = false;
+                    submitSpinner.classList.add('hidden');
+                    submitBtnText.textContent = 'Submit Inquiry & Proceed';
+                }
+            });
+
+            // Open Share Modal
+            openShareBtn.addEventListener('click', () => {
+                const isHosted = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+                if (isHosted) {
+                    shareUrlInput.value = window.location.href;
+                    shareQrCode.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(window.location.href)}`;
+                    shareQrCode.classList.remove('hidden');
+                } else {
+                    shareUrlInput.value = '';
+                    shareQrCode.removeAttribute('src');
+                    shareQrCode.classList.add('hidden');
+                    showToast('Publish this HTML file online before sharing a link or QR code.');
+                }
+                shareModal.classList.remove('hidden');
+                shareModal.classList.add('flex');
+            });
+
+            // Close Share Modal
+            function closeShare() {
+                shareModal.classList.add('hidden');
+                shareModal.classList.remove('flex');
+            }
+
+            closeShareBtn.addEventListener('click', closeShare);
+            shareModal.addEventListener('click', (e) => {
+                if (e.target === shareModal) closeShare();
+            });
+
+            // Copy Zangi Number to Clipboard
+            copyZangiBtn.addEventListener('click', async () => {
+                try {
+                    await copyText('4563261964');
+                    copyZangiBtn.textContent = 'Copied!';
+                    showToast('Private Zangi No. (4563261964) copied!');
+                    setTimeout(() => { copyZangiBtn.textContent = 'Copy Zangi'; }, 2000);
+                } catch (error) {
+                    showToast('Copy failed. Please copy the number manually.');
+                }
+            });
+
+            // Copy Share Link to Clipboard
+            copyLinkBtn.addEventListener('click', async () => {
+                if (!shareUrlInput.value) {
+                    showToast('Publish this page online before copying a share link.');
+                    return;
+                }
+                try {
+                    await copyText(shareUrlInput.value);
+                    copyLinkBtn.textContent = 'Copied!';
+                    showToast('Smart Card link copied to clipboard!');
+                    setTimeout(() => { copyLinkBtn.textContent = 'Copy Link'; }, 2000);
+                } catch (error) {
+                    showToast('Copy failed. Please copy the link manually.');
+                }
+            });
+
+            // Allow keyboard users to dismiss either dialog with Escape.
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') {
+                    closeBooking();
+                    closeShare();
+                }
+            });
+
+            // Download .vcf Contact File
+            downloadVCardBtn.addEventListener('click', () => {
+                const vcardContent = [
+                    'BEGIN:VCARD',
+                    'VERSION:3.0',
+                    'FN:Austin Matchmaking Service',
+                    'ORG:Austin Matchmaking — Find Your Perfect Match',
+                    'TEL;TYPE=CELL,VOICE:4563261964',
+                    'ADR;TYPE=WORK:;;Austin;Texas;;USA',
+                    'NOTE:Private Zangi No: 4563261964 | Basic ($10), Premium ($20), VIP ($35). Payment required before introductions.',
+                    'END:VCARD'
+                ].join('\n');
+
+                const blob = new Blob([vcardContent], { type: 'text/vcard;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'Austin_Matchmaking_Smart_Card.vcf';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+
+                showToast('Contact (.vcf) saved with Zangi No.!');
+            });
+        });
+    </script>
+</body>
+</html>
